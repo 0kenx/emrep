@@ -1,0 +1,29 @@
+.TH EMREP 1
+.SH NAME
+emrep \- normalize dashes and source comment banners in Git working trees
+.SH SYNOPSIS
+.B emrep
+.RB [ \-\-check ]
+.RB [ \-\-dashes-only " | " \-\-comments-only ]
+.SH DESCRIPTION
+Scan tracked files below the current directory. Replace UTF-8 em dashes
+with en dashes in supported source and documentation files and normalize
+comment banners in Rust, JavaScript, and TypeScript files. Requires Git.
+.SH OPTIONS
+.TP
+.B \-\-check
+Report paths that would change on standard error.
+.TP
+.B \-\-dashes-only
+Run the dash pass.
+.TP
+.B \-\-comments-only
+Run the comment pass.
+.TP
+.B \-\-version
+Print the installed version.
+.TP
+.B \-\-help
+Print usage.
+.SH EXIT STATUS
+0 for success, 1 for formatting drift in check mode, and 2 for errors.

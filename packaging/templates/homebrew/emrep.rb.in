@@ -1,0 +1,24 @@
+class Emrep < Formula
+  desc "Normalize dashes and source comment banners in Git working trees"
+  homepage "https://github.com/@REPO@"
+  url "https://github.com/@REPO@/releases/download/v@VERSION@/emrep-@VERSION@-source.tar.gz"
+  version "@VERSION@"
+  sha256 "@SHA256@"
+  license "MIT"
+  head "https://github.com/@REPO@.git", branch: "main"
+
+  depends_on "zig" => :build
+  depends_on "git"
+
+  def install
+    system "zig", "build", "--release=fast", "--prefix", prefix
+  end
+
+  test do
+    system "git", "init", "-q"
+    (testpath/"sample.md").write("a\u2014b\n")
+    system "git", "add", "sample.md"
+    system bin/"emrep"
+    assert_equal "a\u2013b\n", (testpath/"sample.md").read
+  end
+end

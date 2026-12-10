@@ -1,0 +1,7 @@
+.{
+    .name = .emrep,
+    .version = "0.1.0",
+    .fingerprint = 0x4146721e33bdd824, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.17.1",
+    .paths = .{ "build.zig", "build.zig.zon", "src", "VERSION", "LICENSE", "README.md", "CHANGELOG.md", "docs/emrep.1" },
+}

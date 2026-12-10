@@ -1,0 +1,15 @@
+Source: emrep
+Section: utils
+Priority: optional
+Maintainer: @MAINTAINER@
+Build-Depends: debhelper-compat (= 13), zig (>= 0.17.1)
+Standards-Version: 4.7.0
+Homepage: https://github.com/@REPO@
+Rules-Requires-Root: no
+
+Package: emrep
+Architecture: any
+Depends: git, ${misc:Depends}, ${shlibs:Depends}
+Description: normalize dashes and source comment banners in Git working trees
+ Replace UTF-8 em dashes and normalize section headings in tracked files.
+ Includes a read-only mode for checking formatting in CI.

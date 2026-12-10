@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	zig build --release=safe
+
+override_dh_auto_test:
+	zig build test
+
+override_dh_auto_install:
+	zig build --release=safe --prefix $(CURDIR)/debian/emrep/usr

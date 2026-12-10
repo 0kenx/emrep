@@ -5,6 +5,7 @@ const mem = std.mem;
 
 const usage =
     \\Usage: emrep [--check] [--dashes-only | --comments-only]
+    \\       emrep --help | --version
     \\Normalize tracked files under the current directory. By default both passes run.
     \\--check lists pending changes without writing (exit 1 for drift, 2 for errors).
     \\
@@ -102,6 +103,9 @@ fn run(init: std.process.Init) !u8 {
             opts.comments = false;
         } else if (mem.eql(u8, arg, "--comments-only") and opts.comments) {
             opts.dashes = false;
+        } else if (mem.eql(u8, arg, "--version")) {
+            try Io.File.stdout().writeStreamingAll(init.io, "emrep " ++ @import("build_options").version ++ "\n");
+            return 0;
         } else if (mem.eql(u8, arg, "--help") or mem.eql(u8, arg, "-h")) {
             try Io.File.stdout().writeStreamingAll(init.io, usage);
             return 0;

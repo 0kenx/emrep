@@ -11,22 +11,22 @@
     in {
       packages = eachSystem (system:
         let pkgs = nixpkgs.legacyPackages.${system};
+            emrep = pkgs.callPackage ./nix/package.nix { src = self; };
         in {
-          default = pkgs.stdenvNoCC.mkDerivation {
-            name = "emrep";
-            src = self;
-            nativeBuildInputs = [ pkgs.zig_0_17 pkgs.makeWrapper ];
-            buildPhase = ''
-              export ZIG_GLOBAL_CACHE_DIR="$TMPDIR/zig-cache"
-              zig build --release=fast --prefix "$out"
-            '';
-            doCheck = true;
-            checkPhase = "zig build test";
-            installPhase = ''
-              wrapProgram "$out/bin/emrep" --prefix PATH : ${pkgs.lib.makeBinPath [ pkgs.git ]}
-            '';
-          };
+          inherit emrep;
+          default = emrep;
         });
+
+      apps = eachSystem (system: {
+        default = {
+          type = "app";
+          program = "${self.packages.${system}.emrep}/bin/emrep";
+        };
+      });
+
+      overlays.default = final: _: {
+        emrep = final.callPackage ./nix/package.nix { src = self; };
+      };
 
       devShells = eachSystem (system:
         let pkgs = nixpkgs.legacyPackages.${system};

@@ -23,3 +23,8 @@ drift in check mode, and 2 for errors.
 
 `just fmt` runs Zig formatting and both passes. `just fmt-check` runs their
 read-only checks. `just test` exercises the normalization rules.
+
+Download platform archives and SHA-256 checksums from [GitHub Releases](https://github.com/0kenx/emrep/releases).
+Maintainers can find the release and package-manager instructions in the [publishing guide](docs/PUBLISHING.md).
+
+Licensed under the [MIT License](LICENSE).
